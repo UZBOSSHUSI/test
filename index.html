@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTracker - Pulsamet va Qadam O'lchagich</title>
+    <meta name="description" content="Salomatligingizni kuzatib boring: pulsar, qadamlar va kaloriyalar bir joyda.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        <nav>
+            <div class="logo">Bio<span>Tracker</span></div>
+            <div class="status-indicator">
+                <span id="connection-dot"></span>
+                <span id="status-text">Active</span>
+            </div>
+        </nav>
+
+        <main>
+            <section class="hero">
+                <div class="main-stats">
+                    <div class="stat-card pulse-card" id="pulse-card">
+                        <div class="card-header">
+                            <i class="icon-heart">❤️</i>
+                            <h3>Yurak Urishi</h3>
+                        </div>
+                        <div class="value-display">
+                            <span id="pulse-value">72</span>
+                            <span class="unit">BPM</span>
+                        </div>
+                        <div class="visualizer">
+                            <canvas id="pulseGraph"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="stat-card steps-card" id="steps-card">
+                        <div class="card-header">
+                            <i class="icon-steps">👣</i>
+                            <h3>Qadamlar</h3>
+                        </div>
+                        <div class="value-display">
+                            <span id="steps-value">4,281</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 42%;"></div>
+                        </div>
+                        <p class="goal-text">Maqsad: 10,000</p>
+                    </div>
+                </div>
+
+                <div class="secondary-stats">
+                    <div class="mini-card highlight" id="calories-card">
+                        <span class="mini-label">Kaloriya</span>
+                        <span class="mini-value" id="calories-value">342</span>
+                        <span class="mini-unit">kcal</span>
+                    </div>
+                    <div class="mini-card" id="distance-card">
+                        <span class="mini-label">Masofa</span>
+                        <span class="mini-value" id="distance-value">3.2</span>
+                        <span class="mini-unit">km</span>
+                    </div>
+                    <div class="mini-card" id="water-card">
+                        <span class="mini-label">Suv</span>
+                        <span class="mini-value" id="water-value">1.2</span>
+                        <span class="mini-unit">L</span>
+                        <button id="add-water-btn" class="mini-btn">+</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="activity-chart">
+                <div class="chart-header">
+                    <h3>Kunlik Faollik</h3>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="dot pulse-dot"></span> Puls</span>
+                        <span class="legend-item"><span class="dot steps-dot"></span> Qadamlar</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <button id="start-btn" class="primary-btn">Boshlash</button>
+            <p>Salomatligingiz — bizning ustuvorligimiz</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
